@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c28">
+  <meta name="description" content="A little Christmas greeting for Mae.">
+  <title>Merry Christmas, Mae!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="night-scene" aria-hidden="true">
+    <div class="glow glow-left"></div>
+    <div class="glow glow-right"></div>
+    <div id="snowfall" class="snowfall"></div>
+    <div class="forest">
+      <i style="--x:2%;--h:290px;--w:160px"></i>
+      <i style="--x:12%;--h:180px;--w:112px"></i>
+      <i style="--x:21%;--h:245px;--w:138px"></i>
+      <i style="--x:66%;--h:195px;--w:113px"></i>
+      <i style="--x:77%;--h:270px;--w:156px"></i>
+      <i style="--x:89%;--h:350px;--w:188px"></i>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-star" aria-hidden="true">✧</span> Christmas 2026</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#card">Christmas card</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#game">Minigame</a>
+    </nav>
+    <div class="controls" aria-label="Animation settings">
+      <button type="button" class="toggle" id="lightsToggle" aria-pressed="true">
+        <span class="status-light" aria-hidden="true"></span><span>Lights</span>
+      </button>
+      <button type="button" class="toggle" id="snowToggle" aria-pressed="true">
+        <span class="snow-icon" aria-hidden="true">❄</span><span>Snow</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="greeting-heading">
+      <div class="greeting">
+        <p class="date"><span></span> December 25, 2026</p>
+        <h1 id="greeting-heading">Merry<br>Christmas,<br><em>Mae!</em></h1>
+        <p class="intro">Sana masaya ang Pasko mo this year! Naisipan ko lang gumawa ng ganito para maiba naman yung Christmas greeting. HAHAHA.</p>
+        <button type="button" id="openGreeting" class="primary">Open your Christmas card <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="portrait-stage">
+        <figure class="portrait-frame">
+          <img src="assets/mae.jpg" alt="Mae sitting in a yellow shirt" width="1536" height="1546">
+          <figcaption>Merry Christmas, Mae!</figcaption>
+          <div class="photo-lights" id="photoLights" aria-hidden="true"></div>
+        </figure>
+        <div class="tree-scene" aria-hidden="true">
+          <div class="floor-glow"></div>
+          <div class="festive-tree">
+            <span class="festive-star">✦</span>
+            <div class="pine-layer pine-upper"></div>
+            <div class="pine-layer pine-middle"></div>
+            <div class="pine-layer pine-bottom"></div>
+            <div class="pine-trunk"></div>
+            <span class="garland garland-one"></span>
+            <span class="garland garland-two"></span>
+            <span class="garland garland-three"></span>
+            <div id="treeLights" class="tree-lights"></div>
+          </div>
+          <div class="presents">
+            <span class="present present-red"></span>
+            <span class="present present-gold"></span>
+            <span class="present present-green"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="card" class="content-section card-section" aria-labelledby="cardTitle">
+      <div class="section-heading">
+        <p class="date"><span></span> A little Christmas card</p>
+        <h2 id="cardTitle">May message<br><em>pa pala!</em></h2>
+        <p>Hindi pa tapos yung bati ko. HAHAHA. Open mo lang yung card.</p>
+      </div>
+      <div class="card-stage">
+        <span class="ornament ornament-gold" aria-hidden="true"></span>
+        <span class="ornament ornament-red" aria-hidden="true"></span>
+        <button id="openCard" type="button" class="christmas-card" aria-label="Open Christmas card for Mae">
+          <span class="card-border">
+            <span class="corner corner-tl" aria-hidden="true">✧</span>
+            <span class="corner corner-tr" aria-hidden="true">✧</span>
+            <span class="corner corner-bl" aria-hidden="true">✧</span>
+            <span class="corner corner-br" aria-hidden="true">✧</span>
+            <span class="card-date">25 December</span>
+            <span class="tree-decoration" aria-hidden="true">
+              <span class="tree-star">✦</span>
+              <span class="tree-tier tier-one"></span>
+              <span class="tree-tier tier-two"></span>
+              <span class="tree-tier tier-three"></span>
+              <span class="tree-trunk"></span>
+              <span class="tree-dot dot-one"></span>
+              <span class="tree-dot dot-two"></span>
+              <span class="tree-dot dot-three"></span>
+              <span class="tree-dot dot-four"></span>
+              <span class="tree-dot dot-five"></span>
+              <span class="tree-dot dot-six"></span>
+            </span>
+            <span class="card-heading">Season's<br><i>Greetings</i></span>
+            <span class="recipient">For Mae</span>
+            <span class="card-instruction">Tap to open <span aria-hidden="true">↗</span></span>
+          </span>
+        </button>
+      </div>
+    </section>
+    <section class="content-section wishes-section" id="wishes" aria-labelledby="wishesTitle">
+      <div class="section-heading centered">
+        <h2 id="wishesTitle">A few Christmas <em>wishes.</em></h2>
+        <p>Pili ka ng gift. May message sa loob ng bawat isa.</p>
+      </div>
+      <div class="wish-grid">
+        <button class="wish-card" type="button" data-wish="Sana makapagpahinga ka ngayong holidays. Deserve mo naman!" aria-pressed="false"><span class="wish-gift gift-crimson" aria-hidden="true"></span><span>For a good rest</span><small>Open gift ↗</small></button>
+        <button class="wish-card" type="button" data-wish="Sana maraming masarap na pagkain at tawanan ngayong Pasko. Enjoy!" aria-pressed="false"><span class="wish-gift gift-gold" aria-hidden="true"></span><span>For a happy Christmas</span><small>Open gift ↗</small></button>
+        <button class="wish-card" type="button" data-wish="Sana maging okay ang 2027 mo at matupad yung mga plano mo. Good luck!" aria-pressed="false"><span class="wish-gift gift-emerald" aria-hidden="true"></span><span>For the new year</span><small>Open gift ↗</small></button>
+      </div>
+      <div id="wishMessage" class="wish-message" aria-live="polite">Choose a gift above.</div>
+    </section>
+
+    <section class="content-section game-section" id="game" aria-labelledby="gameTitle">
+      <div class="section-heading centered">
+        <h2 id="gameTitle">Christmas <em>Gift Hunt</em></h2>
+        <p>May pa-minigame pa. HAHAHA. Try mo kung ilan ang mahuhuli mo!</p>
+      </div>
+      <div class="game-panel">
+        <div class="game-info">
+          <h3>Catch the gifts!</h3>
+          <p>Tap the gift as soon as it appears. Regular gifts are worth 1 point; gold gifts are worth 3. You have 30 seconds.</p>
+          <div class="game-stats">
+            <div><span>Score</span><strong id="gameScore">0</strong></div>
+            <div><span>Time</span><strong><span id="gameTime">30</span>s</strong></div>
+            <div><span>Best</span><strong id="gameBest">0</strong></div>
+          </div>
+          <div class="time-track" aria-hidden="true"><div id="timeBar"></div></div>
+          <button class="primary game-start" id="startGame" type="button">Start game <span aria-hidden="true">▶</span></button>
+          <p class="game-status" id="gameStatus" role="status">Ready when you are!</p>
+        </div>
+        <div class="game-board" id="gameBoard" aria-label="Gift hunt game board">
+          <button type="button" class="game-cell" aria-label="Empty slot 1" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 2" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 3" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 4" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 5" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 6" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 7" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 8" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+          <button type="button" class="game-cell" aria-label="Empty slot 9" disabled><span class="cell-flake" aria-hidden="true">✧</span></button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><span>Happy holidays, Mae!</span><span>✦</span><span>Hope you have a good one.</span></footer>
+  </main>
+
+  <dialog id="letter" aria-labelledby="letterTitle">
+    <div class="letter-paper">
+      <button type="button" class="close" id="closeLetter" aria-label="Close Christmas card">×</button>
+      <span class="letter-star" aria-hidden="true">✦</span>
+      <h2 id="letterTitle">Merry Christmas,<br><em>Mae!</em></h2>
+      <p>Hope you get to enjoy the holidays with your family, eat lots of good food, and get some well-deserved rest.</p>
+      <p>Sana maraming good things ang dumating sa'yo next year. Wishing you and your family a Merry Christmas and a Happy New Year!</p>
+      <p class="signoff">Ingat lagi!</p>
+      <button type="button" id="finishLetter" class="primary letter-button">Close card</button>
+    </div>
+  </dialog>
+</body>
+</html>
